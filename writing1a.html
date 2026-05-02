@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Writing Task 1A – DATA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha512-b7EGarfEMO/UynomVcF7Jj+rF7xqk3h7QC28rfs7QbQy3kJ2kZhtYAKiyCXbV7X5QwW4dmqdvqc2xYfZX0x1WQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        main: ['Be Vietnam Pro', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace']
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+.app-root { height: 100%; overflow: auto; }
+.struct-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; }
+.s1 { background: #fee2e2; color: #dc2626; }
+.s2 { background: #fef3c7; color: #d97706; }
+.s3 { background: #d1fae5; color: #059669; }
+.s4 { background: #dbeafe; color: #2563eb; }
+.s5 { background: #ede9fe; color: #7c3aed; }
+.s6 { background: #fce7f3; color: #db2777; }
+.hl { background: linear-gradient(120deg, #fbbf2440 0%, #f59e0b40 100%); padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.3); } 50% { box-shadow: 0 0 20px 4px rgba(251, 146, 60, 0.15); } }
+.nav-btn.active { background: #1e293b; color: #fb923c; box-shadow: inset 0 -3px 0 #fb923c; }
+.quiz-opt { transition: all 0.2s; cursor: pointer; }
+.quiz-opt:hover:not(.locked) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.quiz-opt.correct { background: #d1fae5 !important; border-color: #059669 !important; }
+.quiz-opt.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; }
+.quiz-opt.locked { cursor: default; opacity: 0.7; }
+.quiz-opt.locked.correct { opacity: 1; }
+.blank-input { border-bottom: 2px dashed #94a3b8; background: transparent; outline: none; font-weight: 600; color: #1e293b; min-width: 80px; text-align: center; transition: border-color 0.2s; }
+.blank-input:focus { border-color: #fb923c; }
+.blank-input.correct-input { border-color: #059669; color: #059669; }
+.blank-input.wrong-input { border-color: #dc2626; color: #dc2626; }
+.tab-section { display: none; }
+.tab-section.visible { display: block; }
+.expand-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+.expand-content.open { max-height: 8000px; }
+.sent-card { border-left: 4px solid; }
+.sent-card.s1-border { border-color: #dc2626; }
+.sent-card.s2-border { border-color: #d97706; }
+.sent-card.s3-border { border-color: #059669; }
+.sent-card.s4-border { border-color: #2563eb; }
+.sent-card.s5-border { border-color: #7c3aed; }
+.sent-card.s6-border { border-color: #db2777; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+.fireworks-burst { position: fixed; pointer-events: none; }
+.fireworks-particle { position: absolute; width: 8px; height: 8px; border-radius: 50%; animation: burst-anim 0.8s ease-out forwards; }
+@keyframes burst-anim { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); } }
+@keyframes pulse-correct { 0% { transform: scale(1); } 50% { transform: scale(1.05); background: #d1fae5; } 100% { transform: scale(1); } }
+.rewrite-correct { animation: pulse-correct 0.6s ease; }
+.rewrite-card { transition: all 0.3s ease; }
+.rewrite-textarea { border-left: 4px solid #fb923c; }
+
+</style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-main bg-slate-950 text-slate-200">
+  <div class="app-root" id="app">
+   <!-- HEADER -->
+   <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div>
+      <h1 id="mainTitle" class="text-lg sm:text-xl font-black text-orange-400 tracking-tight">🔥 WRITING TASK 1A – DATA</h1>
+      <p class="text-xs text-slate-500 mt-0.5">Master 6 sentence structures for IELTS Band 7+</p>
+     </div>
+     <div id="scoreDisplay" class="text-right">
+      <div class="text-xs text-slate-500">
+       Điểm
+      </div>
+      <div class="text-xl font-bold text-orange-400" id="totalScore">
+       0
+      </div>
+     </div>
+    </div><!-- NAV -->
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1 pb-2 overflow-x-auto" id="navBar">
+     <button class="nav-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 whitespace-nowrap" data-tab="theory" onclick="switchTab('theory')">📚 Lý thuyết</button> <button class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 whitespace-nowrap" data-tab="mc" onclick="switchTab('mc')">🎯 Trắc nghiệm</button> <button class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 whitespace-nowrap" data-tab="fill" onclick="switchTab('fill')">✏️ Điền từ</button> <button class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 whitespace-nowrap" data-tab="apply" onclick="switchTab('apply')">🚀 Áp dụng</button>
+    </nav>
+   </header><!-- MAIN CONTENT -->
+   <main class="max-w-5xl mx-auto px-4 py-6 pb-24">
+    <!-- ==================== PHẦN 1: LÝ THUYẾT ==================== -->
+    <section id="tab-theory" class="tab-section visible fade-in">
+     <!-- INTRO -->
+     <div class="bg-slate-900 rounded-2xl p-5 mb-5 border border-slate-800">
+      <h2 class="text-base font-bold text-orange-400 mb-3">I. INTRODUCTION – Paraphrase đề bài</h2>
+      <div class="bg-slate-800/50 rounded-xl p-4 mb-3 text-sm">
+       <p class="text-slate-400 mb-2">📝 <strong>Đề gốc:</strong></p>
+       <p class="italic text-slate-300 mb-3">"The graph below shows CO₂ emissions in S, I, P, the UK from 1997 to 2007."</p>
+       <p class="text-orange-300 font-semibold mb-1">➜ Paraphrase:</p>
+       <div class="space-y-1 text-slate-300 text-sm">
+        <p>• <span class="hl">The chart</span> below (= The graph)</p>
+        <p>• <span class="hl">provides information about / illustrates / demonstrates</span> (= shows)</p>
+        <p>• <span class="hl">the emissions of CO₂</span> (AB → the B of A)</p>
+        <p>• in <span class="hl">four different countries</span></p>
+        <p>• <span class="hl">over the course of 10 years, starting from 1997</span></p>
+       </div>
+      </div>
+      <div class="bg-orange-950/30 border border-orange-900/50 rounded-xl p-4 text-sm">
+       <p class="text-orange-300 font-semibold mb-2">💡 Quy tắc quan trọng:</p>
+       <div class="space-y-2 text-slate-300">
+        <p>• <strong>The amount of</strong> + N không đếm được + P2/Ving = <strong>How much</strong> + S + was P2/V</p>
+        <p>• <strong>The number of</strong> + N đếm được (số nhiều) + P2/Ving = <strong>How many</strong> + S + were P2/V</p>
+       </div>
+      </div>
+     </div><!-- OVERVIEW -->
+     <div class="bg-slate-900 rounded-2xl p-5 mb-5 border border-slate-800">
+      <h2 class="text-base font-bold text-orange-400 mb-3">II. OVERVIEW – Xu hướng &amp; Thứ tự</h2>
+      <div class="grid sm:grid-cols-2 gap-3">
+       <div class="bg-slate-800/50 rounded-xl p-4">
+        <p class="text-xs font-bold text-emerald-400 mb-2">① TREND (Xu hướng)</p>
+        <p class="text-sm text-slate-300">Overall, … <span class="hl">increased</span>, whereas … witnessed <span class="hl">fall(s)</span>.</p>
+       </div>
+       <div class="bg-slate-800/50 rounded-xl p-4">
+        <p class="text-xs font-bold text-sky-400 mb-2">② ORDER (Thứ tự cao nhất)</p>
+        <p class="text-sm text-slate-300">Despite this, TÊN <span class="hl">registered / recorded / had the highest figures</span> throughout the given period, which <span class="hl">peaked in + năm</span>.</p>
+       </div>
+      </div>
+     </div><!-- 6 CẤU TRÚC -->
+     <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+      <h2 class="text-base font-bold text-orange-400 mb-4">III. 6 CẤU TRÚC MÔ TẢ SỐ LIỆU 🏗️</h2>
+      <div class="space-y-3" id="structureCards">
+      </div>
+     </div>
+    </section><!-- ==================== PHẦN 2A: TRẮC NGHIỆM ==================== -->
+    <section id="tab-mc" class="tab-section fade-in">
+     <div class="flex items-center justify-between mb-4">
+      <h2 class="text-base font-bold text-orange-400">🎯 TRẮC NGHIỆM – Multiple Choice</h2><button onclick="resetMC()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-400 flex items-center gap-1"><i data-lucide="refresh-cw" style="width:12px;height:12px"></i> Làm lại</button>
+     </div>
+     <div id="mcContainer" class="space-y-4"></div>
+     <div id="mcResult" class="mt-5 hidden bg-slate-900 rounded-2xl p-5 border border-slate-800 text-center">
+      <p class="text-2xl font-black text-orange-400" id="mcScore"></p>
+      <p class="text-sm text-slate-400 mt-1" id="mcMsg"></p>
+     </div>
+    </section><!-- ==================== PHẦN 2B: ĐIỀN TỪ ==================== -->
+    <section id="tab-fill" class="tab-section fade-in">
+     <div class="flex items-center justify-between mb-4">
+      <h2 class="text-base font-bold text-orange-400">✏️ ĐIỀN TỪ – Fill in the Blank</h2><button onclick="resetFill()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-400 flex items-center gap-1"><i data-lucide="refresh-cw" style="width:12px;height:12px"></i> Làm lại</button>
+     </div>
+     <div id="fillContainer" class="space-y-4"></div>
+     <div class="text-center mt-5">
+      <button id="fillCheckBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition">Kiểm tra tất cả</button>
+     </div>
+     <div id="fillResult" class="mt-5 hidden bg-slate-900 rounded-2xl p-5 border border-slate-800 text-center">
+      <p class="text-2xl font-black text-orange-400" id="fillScore"></p>
+      <p class="text-sm text-slate-400 mt-1" id="fillMsg"></p>
+     </div>
+    </section><!-- ==================== PHẦN 3: ÁP DỤNG - REWRITE GAME ==================== -->
+    <section id="tab-apply" class="tab-section fade-in">
+     <div class="flex items-center justify-between mb-4">
+      <h2 class="text-base font-bold text-orange-400">🚀 BÀI TẬP VIẾT LẠI - Rewrite Game</h2><button onclick="resetRewrite()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-400 flex items-center gap-1"> <i data-lucide="refresh-cw" style="width:12px;height:12px"></i> Làm lại </button>
+     </div>
+     <p class="text-sm text-slate-400 mb-4">📝 Viết lại mỗi câu thành 6 cách khác nhau ứng với 6 cấu trúc 👇</p>
+     <div id="rewriteContainer" class="space-y-6"></div><!-- TÓM TẮT -->
+     <div class="mt-8 bg-gradient-to-br from-orange-950/40 to-slate-900 rounded-2xl p-5 border border-orange-900/40">
+      <h3 class="text-base font-bold text-orange-400 mb-3">📋 TÓM TẮT NHANH 6 CẤU TRÚC</h3>
+      <div class="space-y-2 text-sm" id="summaryStructures"></div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+// ===================== DATA =====================
+
+const structures = [
+  { id: 1, cls: 's1', label: 'CẤU TRÚC 1', formula: 'S + ADV + V from Số to Số + between năm and năm.', example: 'CO₂ emissions <strong>dramatically increased</strong> from 5 million to 12 million tonnes between 1997 and 2007.', note: 'Dùng khi muốn nhấn mạnh điểm đầu → điểm cuối + khoảng thời gian.' },
+  { id: 2, cls: 's2', label: 'CẤU TRÚC 2', formula: 'S + ADV + V by Số chênh lệch, reaching Số cuối + in năm.', example: 'The figure for Sweden <strong>significantly rose</strong> by 7 million, reaching 12 million tonnes in 2007.', note: 'Dùng khi nhấn mạnh mức chênh lệch và kết quả cuối cùng.' },
+  { id: 3, cls: 's3', label: 'CẤU TRÚC 3', formula: 'A/AN ADJ + N OF Số chênh lệch was seen IN + S, reaching Số in năm.', example: 'A significant increase of 7 million tonnes <strong>was seen</strong> in CO₂ emissions in Sweden, reaching 12 million in 2007.', note: 'Câu bị động – danh từ hóa xu hướng. Học thuật, formal.' },
+  { id: 4, cls: 's4', label: 'CẤU TRÚC 4', formula: 'There was A/AN ADJ + N OF Số chênh lệch IN + S, reaching Số + in năm.', example: '<strong>There was</strong> a dramatic rise of 7 million tonnes in the emissions of CO₂ in Sweden, reaching 12 million in 2007.', note: 'Dạng "There was…" – rất phổ biến trong Task 1, dễ viết.' },
+  { id: 5, cls: 's5', label: 'CẤU TRÚC 5', formula: 'Time + witnessed/saw + A/AN ADJ + N OF Số chênh lệch IN + S.', example: 'The period between 1997 and 2007 <strong>witnessed</strong> a sharp increase of 7 million in CO₂ emissions in Sweden.', note: 'Chủ ngữ là thời gian – tạo sự đa dạng câu.' },
+  { id: 6, cls: 's6', label: 'CẤU TRÚC 6', formula: 'Subject + witnessed/saw + A/AN ADJ + N OF Số chênh lệch IN + Object.', example: 'Sweden <strong>witnessed</strong> a significant rise of 7 million in its CO₂ emissions over the given period.', note: 'Chủ ngữ là đối tượng (quốc gia, nhóm…) – nổi bật chủ thể.' }
+];
+
+// MC questions – one per structure
+const mcQuestions = [
+  {
+    struct: 1,
+    question: 'Câu nào đúng <strong>Cấu trúc 1</strong>: S + ADV + V <em>from … to … between … and …</em>?',
+    options: [
+      'The number of tourists significantly increased from 2 million to 5 million between 2000 and 2010.',
+      'The number of tourists significantly increased by 3 million, reaching 5 million in 2010.',
+      'A significant increase of 3 million was seen in the number of tourists, reaching 5 million in 2010.',
+      'There was a significant increase of 3 million in the number of tourists, reaching 5 million in 2010.'
+    ],
+    answer: 0,
+    explanations: [
+      '✅ Đúng! Có đủ: S + ADV (significantly) + V (increased) + from … to … + between … and …',
+      '❌ Sai. Đây là Cấu trúc 2 (V by + chênh lệch, reaching…).',
+      '❌ Sai. Đây là Cấu trúc 3 (A/AN ADJ + N … was seen IN…).',
+      '❌ Sai. Đây là Cấu trúc 4 (There was…).'
+    ]
+  },
+  {
+    struct: 2,
+    question: 'Câu nào đúng <strong>Cấu trúc 2</strong>: S + ADV + V <em>by Số, reaching Số in năm</em>?',
+    options: [
+      'Electricity consumption rose dramatically from 100 to 250 units between 1990 and 2000.',
+      'A dramatic rise of 150 units was seen in electricity consumption, reaching 250 in 2000.',
+      'Electricity consumption dramatically rose by 150 units, reaching 250 in 2000.',
+      'The decade witnessed a dramatic rise of 150 units in electricity consumption.'
+    ],
+    answer: 2,
+    explanations: [
+      '❌ Sai. Đây là Cấu trúc 1 (from … to … between …).',
+      '❌ Sai. Đây là Cấu trúc 3 (… was seen IN …).',
+      '✅ Đúng! S + ADV (dramatically) + V (rose) + by 150 + reaching 250 in 2000.',
+      '❌ Sai. Đây là Cấu trúc 5 (Time + witnessed …).'
+    ]
+  },
+  {
+    struct: 3,
+    question: 'Câu nào đúng <strong>Cấu trúc 3</strong>: A/AN ADJ + N … <em>was seen IN + S</em>?',
+    options: [
+      'There was a gradual decline of 15% in unemployment rates, reaching 5% in 2015.',
+      'A gradual decline of 15% was seen in unemployment rates, reaching 5% in 2015.',
+      'Unemployment rates gradually declined from 20% to 5% between 2005 and 2015.',
+      'The country saw a gradual decline of 15% in unemployment rates.'
+    ],
+    answer: 1,
+    explanations: [
+      '❌ Sai. Đây là Cấu trúc 4 (There was …).',
+      '✅ Đúng! A gradual decline of 15% + was seen IN + unemployment rates + reaching…',
+      '❌ Sai. Đây là Cấu trúc 1 (from … to … between …).',
+      '❌ Sai. Đây là Cấu trúc 6 (Subject + saw …).'
+    ]
+  },
+  {
+    struct: 4,
+    question: 'Câu nào đúng <strong>Cấu trúc 4</strong>: <em>There was</em> A/AN ADJ + N OF … IN + S?',
+    options: [
+      'The period from 2000 to 2010 witnessed a steady growth of $2 billion in exports.',
+      'Exports steadily grew by $2 billion, reaching $5 billion in 2010.',
+      'Exports steadily grew from $3 billion to $5 billion between 2000 and 2010.',
+      'There was a steady growth of $2 billion in exports, reaching $5 billion in 2010.'
+    ],
+    answer: 3,
+    explanations: [
+      '❌ Sai. Đây là Cấu trúc 5 (Time + witnessed …).',
+      '❌ Sai. Đây là Cấu trúc 2 (V by … reaching …).',
+      '❌ Sai. Đây là Cấu trúc 1 (from … to … between …).',
+      '✅ Đúng! There was + a steady growth of $2B + IN exports + reaching…'
+    ]
+  },
+  {
+    struct: 5,
+    question: 'Câu nào đúng <strong>Cấu trúc 5</strong>: <em>Time + witnessed/saw</em> + A/AN ADJ + N?',
+    options: [
+      'Japan witnessed a rapid increase of 30% in internet usage.',
+      'The period between 2005 and 2015 saw a rapid increase of 30% in internet usage.',
+      'A rapid increase of 30% was seen in internet usage, reaching 80% in 2015.',
+      'There was a rapid increase of 30% in internet usage, reaching 80% in 2015.'
+    ],
+    answer: 1,
+    explanations: [
+      '❌ Sai. Đây là Cấu trúc 6 (Subject [Japan] + witnessed …).',
+      '✅ Đúng! Time (The period between 2005 and 2015) + saw + a rapid increase of 30% IN internet usage.',
+      '❌ Sai. Đây là Cấu trúc 3 (… was seen IN …).',
+      '❌ Sai. Đây là Cấu trúc 4 (There was …).'
+    ]
+  },
+  {
+    struct: 6,
+    question: 'Câu nào đúng <strong>Cấu trúc 6</strong>: <em>Subject + witnessed/saw</em> + N OF … IN + Object?',
+    options: [
+      'The 1990s witnessed a notable drop of 10% in crime rates.',
+      'Crime rates notably dropped from 25% to 15% between 1990 and 2000.',
+      'Australia saw a notable drop of 10% in its crime rates over the decade.',
+      'A notable drop of 10% was seen in crime rates in Australia.'
+    ],
+    answer: 2,
+    explanations: [
+      '❌ Sai. Đây là Cấu trúc 5 (Time [The 1990s] + witnessed …).',
+      '❌ Sai. Đây là Cấu trúc 1 (from … to … between …).',
+      '✅ Đúng! Subject (Australia) + saw + a notable drop of 10% IN its crime rates.',
+      '❌ Sai. Đây là Cấu trúc 3 (… was seen IN …).'
+    ]
+  }
+];
+
+// Fill in blank questions
+const fillQuestions = [
+  { struct: 1, sentence: 'The amount of water consumed ___ increased ___ 50 litres ___ 120 litres ___ 1990 ___ 2010.', blanks: ['significantly', 'from', 'to', 'between', 'and'], hint: 'S + ADV + V from … to … between … and …' },
+  { struct: 2, sentence: 'The figure for coal production dramatically declined ___ 8 million tonnes, ___ 3 million ___ 2015.', blanks: ['by', 'reaching', 'in'], hint: 'S + ADV + V by chênh lệch, reaching số cuối in năm' },
+  { struct: 3, sentence: '___ sharp rise ___ 40% ___ seen ___ the proportion of graduates, reaching 75% in 2018.', blanks: ['A', 'of', 'was', 'in'], hint: 'A/AN ADJ + N OF chênh lệch was seen IN + S' },
+  { struct: 4, sentence: '___ was a noticeable fall ___ 25 units ___ energy use per capita, reaching 50 units ___ 2012.', blanks: ['There', 'of', 'in', 'in'], hint: 'There was A/AN ADJ + N OF chênh lệch IN + S' },
+  { struct: 5, sentence: 'The period between 2001 and 2011 ___ a moderate growth ___ $500 million ___ foreign investment.', blanks: ['witnessed', 'of', 'in'], hint: 'Time + witnessed/saw + A/AN ADJ + N OF chênh lệch IN + S' },
+  { struct: 6, sentence: 'China ___ a remarkable surge ___ 200 million ___ its urban population over the given period.', blanks: ['witnessed', 'of', 'in'], hint: 'Subject + witnessed/saw + A/AN ADJ + N OF chênh lệch IN + Object' }
+];
+
+// Application data – 8 Vietnamese sentences, each with 6 rewrites
+const appData = [
+  {
+    vi: 'Chi số giá tiêu dùng đã tăng đều đặn từ khoảng 60 vào năm 1979 tới hơn 200 vào năm 2009.',
+    ways: [
+      { struct: 1, en: 'The Consumer Price Index <strong>steadily increased from</strong> 60 <strong>to</strong> over 200 <strong>between</strong> 1979 <strong>and</strong> 2009.', viTrans: 'Chỉ số giá tiêu dùng tăng đều đặn từ 60 lên hơn 200 trong giai đoạn 1979–2009.', analysis: 'S = The Consumer Price Index | V = increased | ADV = steadily', why: 'Nhấn mạnh điểm đầu (60) → điểm cuối (>200) + khoảng thời gian.', detailedExplanation: 'Vì sao dùng quá khứ đơn: dữ liệu trong quá khứ (1979–2009). Vì sao dùng increased thay vì rose: increased phổ biến hơn trong academic writing. Vì sao thêm between...and: chỉ rõ khoảng thời gian chính xác.', omissionPrinciples: 'Có thể bỏ "steadily" nếu đề không yêu cầu mức độ tăng. Có thể bỏ "over" nếu không nhấn mạnh vượt quá.', paraphrase: ['The CPI rose steadily from around 60 in 1979 to more than 200 in 2009.', 'The Consumer Price Index showed a steady increase, going from approximately 60 to over 200 between 1979 and 2009.', 'From 1979 to 2009, the CPI increased steadily from about 60 to more than 200.'], commonMistakes: '❌ increase to 200 from 60 → sai thứ tự. ❌ thiếu "the CPI". ❌ dùng hiện tại thay vì quá khứ.' },
+      { struct: 2, en: 'The CPI <strong>steadily rose by</strong> approximately 140 points, <strong>reaching</strong> over 200 <strong>in</strong> 2009.', viTrans: 'CPI tăng đều khoảng 140 điểm, đạt hơn 200 vào 2009.', analysis: 'S = The CPI | V = rose | by = 140 points', why: 'Nhấn mạnh mức chênh lệch (~140) và kết quả đạt được.', detailedExplanation: 'Vì sao dùng rose: synonym của increased, thêm variety. Vì sao thêm by approximately 140: thể hiện mức tăng chính xác từ logic số liệu (200-60=140). Vì sao reaching: mệnh đề rút gọn, academic.', omissionPrinciples: 'Có thể bỏ "approximately" nếu không có số liệu chính xác. Có thể bỏ "steadily" nếu không cần nhấn mạnh đều đặn.', paraphrase: ['The CPI rose steadily by about 140 points, reaching over 200 in 2009.', 'The Consumer Price Index increased by roughly 140 points to over 200 in 2009.', 'The CPI saw a steady rise of approximately 140 points, hitting over 200 in 2009.'], commonMistakes: '❌ rose to 200 → thiếu by. ❌ thiếu reaching clause.' },
+      { struct: 3, en: '<strong>A steady increase of 140 was witnessed in</strong> the CPI, <strong>reaching</strong> 200 <strong>in</strong> 2009.', viTrans: 'Một sự tăng đều 140 điểm được chứng kiến ở CPI, đạt 200 vào năm 2009.', analysis: 'N = increase | was witnessed IN = the CPI', why: 'Câu bị động với witnessed – academic, formal.', detailedExplanation: 'Vì sao dùng was witnessed: cấu trúc bị động nâng cao, tránh lặp chủ ngữ. Vì sao of 140: chỉ mức tăng cụ thể. Vì sao reaching: mệnh đề rút gọn.', omissionPrinciples: 'Có thể bỏ "of 140" nếu người học chưa tính được. Có thể bỏ "steady" nếu không cần tính từ.', paraphrase: ['A steady increase of 140 was seen in the CPI, reaching 200 in 2009.', 'The CPI witnessed a steady increase of 140, reaching 200 in 2009.', 'A steady rise of 140 was observed in the CPI, reaching 200 in 2009.'], commonMistakes: '❌ increase was witnessed → thiếu of. ❌ sai số liệu.' },
+      { struct: 4, en: '<strong>There was a</strong> steady <strong>increase of</strong> approximately 140 points <strong>in</strong> the CPI, <strong>reaching</strong> over 200 <strong>in</strong> 2009.', viTrans: 'Có một sự tăng đều ~140 điểm ở CPI, đạt hơn 200 năm 2009.', analysis: 'There was + N (increase) + IN the CPI', why: 'Dạng phổ biến, dễ viết trong bài thi.', detailedExplanation: 'Vì sao dùng There was: cấu trúc không xác định chủ ngữ, phổ biến trong IELTS. Vì sao in the CPI: chỉ đối tượng tăng. Vì sao reaching: kết quả cuối.', omissionPrinciples: 'Có thể bỏ "steady" nếu không cần tính từ. Có thể bỏ "approximately" nếu có số chính xác.', paraphrase: ['There was a steady increase of about 140 points in the CPI, reaching over 200 in 2009.', 'The CPI experienced a steady increase of approximately 140 points, reaching over 200 in 2009.', 'There was a steady rise of roughly 140 points in the CPI, reaching over 200 in 2009.'], commonMistakes: '❌ There was increase → thiếu a. ❌ sai thứ tự.' },
+      { struct: 5, en: '<strong>The 30-year period witnessed a</strong> steady <strong>increase of</strong> approximately 140 points <strong>in</strong> the CPI.', viTrans: 'Giai đoạn 30 năm chứng kiến sự tăng đều ~140 điểm ở CPI.', analysis: 'S = The 30-year period | V = witnessed | N = increase', why: 'Chủ ngữ là thời gian – tạo đa dạng.', detailedExplanation: 'Vì sao dùng witnessed: verb academic, phù hợp với thời gian làm chủ ngữ. Vì sao of approximately 140: mức tăng. Vì sao in the CPI: đối tượng.', omissionPrinciples: 'Có thể bỏ "steady" nếu không cần. Có thể bỏ "approximately" nếu không có số.', paraphrase: ['The 30-year period saw a steady increase of about 140 points in the CPI.', 'The period from 1979 to 2009 witnessed a steady rise of approximately 140 points in the CPI.', 'The 30-year period experienced a steady increase of roughly 140 points in the CPI.'], commonMistakes: '❌ period witnessed increase → thiếu a. ❌ sai thời gian.' },
+      { struct: 6, en: '<strong>The Consumer Price Index witnessed a</strong> steady <strong>rise of</strong> approximately 140 points <strong>in</strong> its value over the given period.', viTrans: 'CPI chứng kiến sự tăng đều ~140 điểm trong giá trị của nó.', analysis: 'S = The CPI | V = witnessed | O = its value', why: 'Đối tượng làm chủ ngữ – nổi bật chủ thể.', detailedExplanation: 'Vì sao dùng witnessed: verb formal. Vì sao its value: chỉ giá trị của CPI. Vì sao over the given period: khoảng thời gian.', omissionPrinciples: 'Có thể bỏ "steady" nếu không cần. Có thể bỏ "approximately" nếu chính xác.', paraphrase: ['The CPI witnessed a steady rise of about 140 points in its value over the period.', 'The Consumer Price Index saw a steady increase of approximately 140 points in its value.', 'The CPI experienced a steady rise of roughly 140 points in its value over the given period.'], commonMistakes: '❌ witnessed rise → thiếu a. ❌ sai object.' }
+    ]
+  },
+  {
+    vi: 'Giá cả đôi với mặt hàng hoa quả tươi và rau củ quã nhìn chung giảm mạnh, đặc biệt là sau năm 1989.',
+    ways: [
+      { struct: 1, en: 'The price of fruits and vegetables <strong>sharply decreased from</strong> the peak level <strong>to</strong> a much lower figure <strong>between</strong> 1989 <strong>and</strong> the end of the period.', viTrans: 'Giá hoa quả và rau giảm mạnh từ mức đỉnh xuống mức thấp hơn nhiều sau 1989.', analysis: 'S = The price of fruits and vegetables | V = decreased | ADV = sharply', why: 'Nhấn mạnh xu hướng giảm từ đỉnh → thấp.', detailedExplanation: 'Vì sao dùng decreased: verb chính cho giảm. Vì sao sharply: tính từ chỉ mức độ mạnh. Vì sao from peak to lower: mô tả xu hướng.', omissionPrinciples: 'Có thể bỏ "sharply" nếu không cần mức độ. Có thể bỏ "much" nếu không nhấn mạnh.', paraphrase: ['The price of fruits and vegetables decreased sharply from the peak to a much lower figure after 1989.', 'Fruits and vegetables prices fell sharply from high levels to much lower ones after 1989.', 'The cost of fresh fruit and vegetables dropped sharply from peak levels to lower figures post-1989.'], commonMistakes: '❌ decrease to lower → thiếu from. ❌ sai thời gian.' },
+      { struct: 2, en: 'The price of fruits and vegetables <strong>dramatically fell by</strong> a considerable amount, <strong>reaching</strong> a low point <strong>in</strong> the final year.', viTrans: 'Giá giảm mạnh một lượng đáng kể, đạt mức thấp cuối kỳ.', analysis: 'S = The price | V = fell | by = a considerable amount', why: 'Nhấn mạnh mức giảm và kết quả cuối.', detailedExplanation: 'Vì sao dùng fell: synonym của decreased. Vì sao dramatically: tính từ mạnh. Vì sao reaching: kết quả cuối.', omissionPrinciples: 'Có thể bỏ "dramatically" nếu không cần. Có thể bỏ "considerable" nếu không có số.', paraphrase: ['The price of fruits and vegetables fell dramatically by a considerable amount, reaching a low point.', 'Fruits and vegetables prices dropped dramatically, reaching a low in the final year.', 'The cost of fresh produce fell sharply by a significant amount, hitting a low point.'], commonMistakes: '❌ fell to low → thiếu by. ❌ thiếu reaching.' },
+      { struct: 3, en: '<strong>A sharp decline of</strong> a significant amount <strong>was seen in</strong> the price of fruits and vegetables after 1989.', viTrans: 'Sự giảm mạnh được ghi nhận ở giá hoa quả và rau sau 1989.', analysis: 'N = decline | was seen IN = the price', why: 'Bị động, formal.', detailedExplanation: 'Vì sao dùng was seen: bị động academic. Vì sao sharp decline: noun phrase. Vì sao of a significant amount: mức giảm.', omissionPrinciples: 'Có thể bỏ "sharp" nếu không cần. Có thể bỏ "significant" nếu không có số.', paraphrase: ['A sharp decline was observed in the price of fruits and vegetables after 1989.', 'The price of fruits and vegetables saw a sharp decline after 1989.', 'A significant drop was seen in the cost of fresh fruit and vegetables post-1989.'], commonMistakes: '❌ decline was seen → thiếu a. ❌ sai object.' },
+      { struct: 4, en: '<strong>Overall, there was a</strong> sharp <strong>decrease in</strong> the prices for fresh fruit and vegetables, especially after 1989.', viTrans: 'Nhìn chung, có một sự giảm mạnh ở giá hoa quả và rau tươi, đặc biệt sau năm 1989.', analysis: 'There was + N (decrease) + IN', why: 'Dạng phổ biến với Overall, dễ viết trong bài thi.', detailedExplanation: 'Vì sao dùng Overall: adverb chỉ tổng quan. Vì sao there was: cấu trúc phổ biến. Vì sao in the prices: đối tượng.', omissionPrinciples: 'Có thể bỏ "Overall" nếu đề không yêu cầu overview. Có thể bỏ "sharp" nếu không cần mức độ.', paraphrase: ['Overall, there was a sharp decrease in the prices of fresh fruit and vegetables, especially after 1989.', 'There was a sharp fall in the cost of fruits and vegetables overall, particularly after 1989.', 'Overall, prices for fresh produce decreased sharply, especially post-1989.'], commonMistakes: '❌ There was decrease → thiếu a. ❌ thiếu Overall.' },
+      { struct: 5, en: '<strong>The period after 1989 witnessed a</strong> sharp <strong>decline in</strong> the price of fruits and vegetables.', viTrans: 'Giai đoạn sau 1989 chứng kiến sự sụt giảm mạnh giá hoa quả & rau.', analysis: 'S = The period after 1989 | V = witnessed', why: 'Thời gian làm chủ ngữ.', detailedExplanation: 'Vì sao dùng witnessed: verb formal. Vì sao sharp decline: mức độ. Vì sao in the price: đối tượng.', omissionPrinciples: 'Có thể bỏ "sharp" nếu không cần. Có thể bỏ "after 1989" nếu rõ.', paraphrase: ['The period after 1989 saw a sharp decline in the price of fruits and vegetables.', 'Post-1989 period witnessed a sharp drop in fruit and vegetable prices.', 'The time after 1989 experienced a sharp decline in the cost of fresh produce.'], commonMistakes: '❌ period witnessed decline → thiếu a. ❌ sai thời gian.' },
+      { struct: 6, en: '<strong>Fruits and vegetables witnessed a</strong> significant <strong>drop in</strong> their prices after 1989.', viTrans: 'Hoa quả và rau chứng kiến sự sụt giảm đáng kể trong giá.', analysis: 'S = Fruits and vegetables | V = witnessed | O = their prices', why: 'Đối tượng làm chủ ngữ.', detailedExplanation: 'Vì sao dùng witnessed: verb academic. Vì sao their prices: sở hữu. Vì sao after 1989: thời gian.', omissionPrinciples: 'Có thể bỏ "significant" nếu không cần. Có thể bỏ "after 1989" nếu rõ.', paraphrase: ['Fruits and vegetables saw a significant drop in their prices after 1989.', 'Fresh fruit and vegetables experienced a significant price drop post-1989.', 'Fruits and vegetables witnessed a notable decline in their costs after 1989.'], commonMistakes: '❌ witnessed drop → thiếu a. ❌ sai object.' }
+    ]
+  },
+  {
+    vi: 'Trong giai đoạn từ 1979 đến 2004, đất nước này đã chứng kiến một mức tăng trưởng mạnh về lượng thịt gà tiêu thụ - được khoảng 250g.',
+    ways: [
+      { struct: 1, en: 'Chicken consumption <strong>dramatically increased from</strong> a low level <strong>to</strong> approximately 250 grams <strong>between</strong> 1979 <strong>and</strong> 2004.', viTrans: 'Tiêu thụ thịt gà tăng mạnh từ mức thấp lên khoảng 250g, 1979–2004.', analysis: 'S = Chicken consumption | V = increased', why: 'Nhấn mạnh điểm đầu → cuối.', detailedExplanation: 'Vì sao dùng increased: verb chính cho tăng. Vì sao dramatically: tính từ chỉ mức độ mạnh. Vì sao from low to 250g: mô tả xu hướng.', omissionPrinciples: 'Có thể bỏ "dramatically" nếu không cần mức độ. Có thể bỏ "approximately" nếu chính xác.', paraphrase: ['Chicken consumption increased dramatically from a low level to about 250 grams between 1979 and 2004.', 'Chicken consumption rose sharply from low levels to approximately 250g from 1979 to 2004.', 'Chicken consumption grew dramatically from a low point to around 250 grams between 1979 and 2004.'], commonMistakes: '❌ increase to 250g → thiếu from. ❌ sai thời gian.' },
+      { struct: 2, en: 'Chicken consumption <strong>significantly rose by</strong> around 250 grams, <strong>reaching</strong> approximately 250g <strong>in</strong> 2004.', viTrans: 'Tiêu thụ gà tăng đáng kể ~250g, đạt khoảng 250g năm 2004.', analysis: 'S = Chicken consumption | V = rose | by ~250g', why: 'Nhấn chênh lệch và kết quả.', detailedExplanation: 'Vì sao dùng rose: synonym của increased. Vì sao significantly: tính từ mạnh. Vì sao reaching: kết quả cuối.', omissionPrinciples: 'Có thể bỏ "significantly" nếu không cần. Có thể bỏ "around" nếu chính xác.', paraphrase: ['Chicken consumption rose significantly by about 250 grams, reaching approximately 250g in 2004.', 'Chicken consumption increased markedly by around 250g, hitting about 250g in 2004.', 'Chicken consumption grew considerably by approximately 250 grams, reaching 250g in 2004.'], commonMistakes: '❌ rose to 250g → thiếu by. ❌ thiếu reaching.' },
+      { struct: 3, en: '<strong>A dramatic increase of</strong> around 250 grams <strong>was seen in</strong> chicken consumption, <strong>reaching</strong> 250g <strong>in</strong> 2004.', viTrans: 'Sự tăng mạnh ~250g được ghi nhận ở tiêu thụ gà, đạt 250g năm 2004.', analysis: 'N = increase | was seen IN = chicken consumption', why: 'Bị động, academic.', detailedExplanation: 'Vì sao dùng was seen: bị động academic. Vì sao dramatic increase: noun phrase. Vì sao of around 250g: mức tăng.', omissionPrinciples: 'Có thể bỏ "dramatic" nếu không cần. Có thể bỏ "around" nếu chính xác.', paraphrase: ['A dramatic increase of about 250 grams was observed in chicken consumption, reaching 250g in 2004.', 'Chicken consumption saw a dramatic increase of around 250g, reaching 250g in 2004.', 'A sharp rise of approximately 250 grams was seen in chicken consumption, reaching 250g in 2004.'], commonMistakes: '❌ increase was seen → thiếu a. ❌ sai object.' },
+      { struct: 4, en: '<strong>There was a</strong> dramatic <strong>increase of</strong> around 250 grams <strong>in</strong> chicken consumption, <strong>reaching</strong> 250g <strong>in</strong> 2004.', viTrans: 'Có sự tăng mạnh ~250g ở tiêu thụ gà, đạt 250g năm 2004.', analysis: 'There was + increase + IN', why: 'Phổ biến, dễ dùng.', detailedExplanation: 'Vì sao dùng There was: cấu trúc phổ biến. Vì sao dramatic increase: mức độ. Vì sao in chicken consumption: đối tượng.', omissionPrinciples: 'Có thể bỏ "dramatic" nếu không cần. Có thể bỏ "around" nếu chính xác.', paraphrase: ['There was a dramatic increase of about 250 grams in chicken consumption, reaching 250g in 2004.', 'Chicken consumption experienced a dramatic increase of around 250g, reaching 250g in 2004.', 'There was a sharp rise of approximately 250 grams in chicken consumption, reaching 250g in 2004.'], commonMistakes: '❌ There was increase → thiếu a. ❌ thiếu in.' },
+      { struct: 5, en: '<strong>The 25-year period from 1979 to 2004 saw a</strong> sharp <strong>rise of</strong> approximately 250 grams <strong>in</strong> chicken consumption.', viTrans: '25 năm từ 1979–2004 chứng kiến sự tăng mạnh ~250g tiêu thụ gà.', analysis: 'S = The 25-year period | V = saw', why: 'Thời gian làm chủ ngữ.', detailedExplanation: 'Vì sao dùng saw: verb formal. Vì sao sharp rise: mức độ. Vì sao in chicken consumption: đối tượng.', omissionPrinciples: 'Có thể bỏ "sharp" nếu không cần. Có thể bỏ "approximately" nếu chính xác.', paraphrase: ['The 25-year period from 1979 to 2004 witnessed a sharp rise of about 250 grams in chicken consumption.', 'The period between 1979 and 2004 saw a sharp increase of approximately 250g in chicken consumption.', 'From 1979 to 2004, there was a sharp rise of around 250 grams in chicken consumption.'], commonMistakes: '❌ period saw rise → thiếu a. ❌ sai thời gian.' },
+      { struct: 6, en: '<strong>This country witnessed a</strong> sharp <strong>increase of 250gr in</strong> its chicken consumption between 1979 and 2004.', viTrans: 'Nước này chứng kiến sự tăng mạnh 250g trong tiêu thụ thịt gà giữa 1979 và 2004.', analysis: 'S = This country | V = witnessed | O = its chicken consumption', why: 'Đối tượng làm chủ ngữ – nổi bật chủ thể.', detailedExplanation: 'Vì sao dùng witnessed: verb academic. Vì sao its chicken consumption: sở hữu. Vì sao between 1979 and 2004: thời gian.', omissionPrinciples: 'Có thể bỏ "sharp" nếu không cần. Có thể bỏ "This country" nếu không rõ chủ thể.', paraphrase: ['This country saw a sharp increase of 250gr in its chicken consumption between 1979 and 2004.', 'The country witnessed a sharp rise of 250 grams in chicken consumption from 1979 to 2004.', 'Chicken consumption in this country increased sharply by 250gr between 1979 and 2004.'], commonMistakes: '❌ witnessed increase → thiếu a. ❌ sai object.' }
+    ]
+  },
+  {
+    vi: 'Có một sự tăng lên đều đặn trong khoản chi phí cho sách ở Pháp, và cuối cùng nó đã đạt đến con số 75 triệu đô vào năm 2005.',
+    ways: [
+      { struct: 1, en: 'The cost of books in France <strong>gradually increased from</strong> a modest figure <strong>to</strong> 75 million <strong>between</strong> the initial year <strong>and</strong> 2005.', viTrans: 'Chi phí sách ở Pháp tăng dần từ mức khiêm tốn lên 75 triệu.', analysis: 'S = The cost of books in France | V = increased', why: 'Nhấn mạnh từ đầu → cuối.', detailedExplanation: 'Vì sao dùng increased: verb chính. Vì sao gradually: tính từ chỉ đều đặn. Vì sao from modest to 75M: xu hướng.', omissionPrinciples: 'Có thể bỏ "gradually" nếu không cần. Có thể bỏ "modest" nếu không có mô tả.', paraphrase: ['The cost of books in France increased gradually from a modest figure to 75 million between the initial year and 2005.', 'Book costs in France rose steadily from low levels to 75 million from the start to 2005.', 'The expenditure on books in France grew gradually from a small amount to 75 million between the beginning and 2005.'], commonMistakes: '❌ increase to 75M → thiếu from. ❌ sai thời gian.' },
+      { struct: 2, en: 'The expenditure on books in France <strong>steadily rose by</strong> a considerable amount, <strong>reaching</strong> 75 million <strong>in</strong> 2005.', viTrans: 'Chi tiêu cho sách tăng đều đặn, đạt 75 triệu năm 2005.', analysis: 'S = The expenditure | V = rose | reaching 75M', why: 'Nhấn mạnh mức đạt được cuối.', detailedExplanation: 'Vì sao dùng rose: synonym. Vì sao steadily: đều đặn. Vì sao reaching: kết quả.', omissionPrinciples: 'Có thể bỏ "steadily" nếu không cần. Có thể bỏ "considerable" nếu không có số.', paraphrase: ['The expenditure on books in France rose steadily by a considerable amount, reaching 75 million in 2005.', 'Book spending in France increased steadily, reaching 75 million in 2005.', 'The cost of books in France grew steadily by a significant amount, hitting 75 million in 2005.'], commonMistakes: '❌ rose to 75M → thiếu by. ❌ thiếu reaching.' },
+      { struct: 3, en: '<strong>A gradual increase was seen in</strong> the cost of books in France, <strong>reaching</strong> 75 million <strong>in</strong> 2005.', viTrans: 'Sự tăng dần được ghi nhận ở chi phí sách Pháp, đạt 75 triệu năm 2005.', analysis: 'N = increase | was seen IN = the cost', why: 'Bị động, formal.', detailedExplanation: 'Vì sao dùng was seen: bị động. Vì sao gradual increase: noun. Vì sao reaching: kết quả.', omissionPrinciples: 'Có thể bỏ "gradual" nếu không cần. Có thể bỏ "in the cost" nếu rõ.', paraphrase: ['A gradual increase was observed in the cost of books in France, reaching 75 million in 2005.', 'The cost of books in France saw a gradual increase, reaching 75 million in 2005.', 'A steady rise was seen in book costs in France, reaching 75 million in 2005.'], commonMistakes: '❌ increase was seen → thiếu a. ❌ sai object.' },
+      { struct: 4, en: '<strong>There was a</strong> steady <strong>rise in</strong> the cost of books in France, <strong>reaching</strong> 75 million <strong>in</strong> 2005.', viTrans: 'Có sự tăng đều ở chi phí sách Pháp, đạt 75 triệu năm 2005.', analysis: 'There was + rise + IN', why: 'Dễ viết, phổ biến.', detailedExplanation: 'Vì sao dùng There was: phổ biến. Vì sao steady rise: đều đặn. Vì sao in the cost: đối tượng.', omissionPrinciples: 'Có thể bỏ "steady" nếu không cần. Có thể bỏ "in the cost" nếu rõ.', paraphrase: ['There was a steady rise in the cost of books in France, reaching 75 million in 2005.', 'Book costs in France experienced a steady increase, reaching 75 million in 2005.', 'There was a gradual increase in the expenditure on books in France, reaching 75 million in 2005.'], commonMistakes: '❌ There was rise → thiếu a. ❌ thiếu in.' },
+      { struct: 5, en: '<strong>The year 2005 saw a</strong> steady <strong>increase in</strong> spending on books in France, finally reaching $75 million.', viTrans: 'Năm 2005 chứng kiến sự tăng đều trong chi tiêu cho sách ở Pháp, cuối cùng đạt 75 triệu đô.', analysis: 'S = The year 2005 | V = saw | N = increase', why: 'Chủ ngữ là thời gian – tạo đa dạng.', detailedExplanation: 'Vì sao dùng saw: formal. Vì sao steady increase: đều đặn. Vì sao finally reaching: kết quả cuối.', omissionPrinciples: 'Có thể bỏ "steady" nếu không cần. Có thể bỏ "finally" nếu không nhấn mạnh.', paraphrase: ['The year 2005 witnessed a steady increase in spending on books in France, finally reaching $75 million.', '2005 saw a steady rise in book expenditure in France, reaching $75 million.', 'The year 2005 experienced a steady increase in the cost of books in France, finally hitting $75 million.'], commonMistakes: '❌ year saw increase → thiếu a. ❌ sai năm.' },
+      { struct: 6, en: '<strong>France witnessed a</strong> gradual <strong>increase in</strong> the cost of books, which reached 75 million <strong>in</strong> 2005.', viTrans: 'Pháp chứng kiến sự tăng dần chi phí sách, đạt 75 triệu năm 2005.', analysis: 'S = France | V = witnessed | O = the cost of books', why: 'Quốc gia làm chủ ngữ.', detailedExplanation: 'Vì sao dùng witnessed: academic. Vì sao gradual increase: đều đặn. Vì sao which reached: mệnh đề quan hệ.', omissionPrinciples: 'Có thể bỏ "gradual" nếu không cần. Có thể bỏ "which reached" nếu không cần kết quả.', paraphrase: ['France saw a gradual increase in the cost of books, which reached 75 million in 2005.', 'The cost of books in France witnessed a gradual rise, reaching 75 million in 2005.', 'France experienced a gradual increase in book costs, which hit 75 million in 2005.'], commonMistakes: '❌ witnessed increase → thiếu a. ❌ sai object.' }
+    ]
+  },
+  {
+    vi: 'Có một sự giảm nhẹ trong thời gian sản xuất trung bình của Toyota và Honda, đề mỗi công ty có thể sản xuất 1 chiếc xe trong vòng 20 tiêng vào năm 2005.',
+    ways: [
+      { struct: 1, en: 'The production time for Toyota and Honda <strong>slightly decreased from</strong> a higher level <strong>to</strong> 20 hours <strong>between</strong> the starting year <strong>and</strong> 2005.', viTrans: 'Thời gian sản xuất Toyota & Honda giảm nhẹ xuống 20 giờ.', analysis: 'S = The production time | V = decreased', why: 'Nhấn điểm đầu → cuối.' },
+      { struct: 2, en: 'The production time for Toyota and Honda <strong>slightly decreased by</strong> a few hours, <strong>reaching</strong> 20 hours per vehicle <strong>in</strong> 2005.', viTrans: 'Thời gian sản xuất Toyota và Honda giảm nhẹ vài giờ, đạt 20 giờ mỗi xe vào năm 2005.', analysis: 'S = The production time | V = decreased | by = a few hours', why: 'Nhấn mạnh mức chênh lệch nhỏ và kết quả cuối.', detailedExplanation: 'Vì sao dùng decreased: verb chính cho giảm. Vì sao slightly: nhẹ. Vì sao reaching: kết quả.', omissionPrinciples: 'Có thể bỏ "slightly" nếu không cần. Có thể bỏ "a few" nếu không có số.', paraphrase: ['The production time for Toyota and Honda decreased slightly by a few hours, reaching 20 hours per vehicle in 2005.', 'Toyota and Honda production time fell slightly by several hours, reaching 20 hours per car in 2005.', 'The time to produce cars for Toyota and Honda decreased marginally by a few hours, hitting 20 hours in 2005.'], commonMistakes: '❌ decreased to 20 hours → thiếu by. ❌ thiếu reaching.' },
+      { struct: 3, en: '<strong>A slight decrease was seen in</strong> the production time for Toyota and Honda, <strong>reaching</strong> 20 hours <strong>in</strong> 2005.', viTrans: 'Sự giảm nhẹ được ghi nhận ở thời gian sản xuất, đạt 20h năm 2005.', analysis: 'N = decrease | was seen IN', why: 'Bị động, academic.' },
+      { struct: 4, en: '<strong>There was a</strong> marginal <strong>decline in</strong> the production time for Toyota and Honda, <strong>reaching</strong> 20 hours <strong>in</strong> 2005.', viTrans: 'Có sự giảm nhẹ ở thời gian sản xuất, đạt 20h năm 2005.', analysis: 'There was + decline + IN', why: 'Phổ biến, dễ dùng.' },
+      { struct: 5, en: '<strong>The period up to 2005 witnessed a</strong> slight <strong>fall in</strong> the production time for both Toyota and Honda.', viTrans: 'Giai đoạn đến 2005 chứng kiến sự giảm nhẹ thời gian sản xuất.', analysis: 'S = The period | V = witnessed', why: 'Thời gian làm chủ ngữ.' },
+      { struct: 6, en: '<strong>Toyota and Honda witnessed a</strong> marginal <strong>reduction in</strong> their production time, which dropped to 20 hours <strong>in</strong> 2005.', viTrans: 'Toyota & Honda chứng kiến sự giảm nhẹ thời gian sản xuất, xuống 20h.', analysis: 'S = Toyota and Honda | V = witnessed | O = production time', why: 'Đối tượng làm chủ ngữ.' }
+    ]
+  },
+  {
+    vi: 'Dù đôi chỗ biên động nhưng nhìn chung ti lệ sinh giăm cho tất cả phụ nữ ở nhóm tuổi trên 35.',
+    ways: [
+      { struct: 1, en: 'Birth rates among women over 35 <strong>noticeably decreased from</strong> a higher level <strong>to</strong> a lower figure <strong>between</strong> the start <strong>and</strong> end of the period.', viTrans: 'Tỉ lệ sinh ở phụ nữ trên 35 tuổi giảm rõ rệt từ mức cao xuống mức thấp hơn giữa đầu và cuối giai đoạn.', analysis: 'S = Birth rates | V = decreased | ADV = noticeably', why: 'Nhấn mạnh xu hướng giảm từ cao → thấp.' },
+      { struct: 2, en: 'The birth rate for women aged over 35 <strong>considerably dropped by</strong> a notable percentage, <strong>reaching</strong> a low level <strong>in</strong> the final year.', viTrans: 'Tỉ lệ sinh giảm đáng kể, đạt mức thấp cuối kỳ.', analysis: 'S = The birth rate | V = dropped | by %', why: 'Nhấn chênh lệch và kết quả.' },
+      { struct: 3, en: '<strong>A noticeable decline was seen in</strong> the birth rate among women over 35 over the given period.', viTrans: 'Sự giảm rõ rệt được ghi nhận ở tỉ lệ sinh phụ nữ >35.', analysis: 'N = decline | was seen IN = the birth rate', why: 'Bị động, formal.' },
+      { struct: 4, en: '<strong>There was a</strong> considerable <strong>fall in</strong> the birth rate for women aged over 35 throughout the period.', viTrans: 'Có sự sụt giảm đáng kể ở tỉ lệ sinh phụ nữ >35.', analysis: 'There was + fall + IN', why: 'Phổ biến.' },
+      { struct: 5, en: '<strong>The given period saw a</strong> notable <strong>decrease in</strong> the birth rate among women over 35.', viTrans: 'Giai đoạn này chứng kiến sự giảm rõ rệt tỉ lệ sinh phụ nữ >35.', analysis: 'S = The given period | V = saw', why: 'Thời gian làm chủ ngữ.' },
+      { struct: 6, en: '<strong>Women over 35 witnessed a</strong> significant <strong>decline in</strong> their birth rates over the period.', viTrans: 'Phụ nữ >35 chứng kiến sự sụt giảm đáng kể tỉ lệ sinh.', analysis: 'S = Women over 35 | V = witnessed | O = birth rates', why: 'Đối tượng làm chủ ngữ.' }
+    ]
+  },
+  {
+    vi: 'Năm 1990, chi có khoảng 8 triệu thùng dầu được săn xuất mỗi ngày và nó tăng dẫn, đạt đinh khoảng hơn 14 triệu thùng mỗi ngày vào năm 2010.',
+    ways: [
+      { struct: 1, en: 'Oil production <strong>significantly increased from</strong> 8 million barrels <strong>to</strong> over 14 million <strong>between</strong> 1990 <strong>and</strong> 2010.', viTrans: 'Sản lượng dầu tăng mạnh từ 8 triệu lên hơn 14 triệu, 1990–2010.', analysis: 'S = Oil production | V = increased', why: 'Nhấn điểm đầu → cuối + khoảng thời gian.' },
+      { struct: 2, en: 'Oil output <strong>substantially grew by</strong> over 6 million barrels, <strong>reaching</strong> more than 14 million <strong>in</strong> 2010.', viTrans: 'Sản lượng dầu tăng đáng kể hơn 6 triệu, đạt >14 triệu năm 2010.', analysis: 'S = Oil output | V = grew | by >6M', why: 'Nhấn chênh lệch.' },
+      { struct: 3, en: '<strong>A substantial increase of</strong> over 6 million barrels <strong>was seen in</strong> oil production, <strong>reaching</strong> more than 14 million <strong>in</strong> 2010.', viTrans: 'Sự tăng đáng kể >6 triệu thùng được ghi nhận ở sản lượng dầu.', analysis: 'N = increase | was seen IN = oil production', why: 'Bị động, academic.' },
+      { struct: 4, en: '<strong>There was a</strong> significant <strong>increase of</strong> over 6 million barrels <strong>in</strong> oil production, <strong>reaching</strong> more than 14 million <strong>in</strong> 2010.', viTrans: 'Có sự tăng mạnh hơn 6 triệu thùng ở sản lượng dầu, đạt hơn 14 triệu vào năm 2010.', analysis: 'There was + N (increase) + IN oil production', why: 'Dạng phổ biến, dễ viết trong bài thi.' },
+      { struct: 5, en: '<strong>The two decades from 1990 to 2010 witnessed a</strong> remarkable <strong>rise of</strong> over 6 million barrels <strong>in</strong> oil production.', viTrans: 'Hai thập kỷ 1990–2010 chứng kiến sự tăng đáng kể >6 triệu thùng.', analysis: 'S = The two decades | V = witnessed', why: 'Thời gian làm chủ ngữ.' },
+      { struct: 6, en: '<strong>The oil industry witnessed a</strong> significant <strong>growth of</strong> over 6 million barrels <strong>in</strong> output between 1990 and 2010.', viTrans: 'Ngành dầu chứng kiến sự tăng trưởng >6 triệu thùng sản lượng.', analysis: 'S = The oil industry | V = witnessed | O = output', why: 'Ngành công nghiệp làm chủ ngữ.' }
+    ]
+  },
+  {
+    vi: 'Số liệu ở Mĩ và Anh dao động, tuy nhiên luôn duy trì ở mức thấp hơn so với 2 nước Ý và Bồ Đào Nha.',
+    ways: [
+      { struct: 1, en: 'The figures for the US and the UK <strong>fluctuated from</strong> lower levels <strong>to</strong> slightly higher ones <strong>between</strong> the start <strong>and</strong> end of the period, remaining below those of Italy and Portugal.', viTrans: 'Số liệu Mỹ & Anh dao động ở mức thấp, dưới Ý & Bồ Đào Nha.', analysis: 'S = The figures | V = fluctuated', why: 'Mô tả xu hướng dao động.' },
+      { struct: 2, en: 'The US and UK figures <strong>fluctuated by</strong> small margins throughout the period, <strong>reaching</strong> levels consistently below those of Italy and Portugal.', viTrans: 'Số liệu Mỹ & Anh dao động biên nhỏ, luôn thấp hơn Ý & BĐN.', analysis: 'S = The US and UK figures | V = fluctuated | by small margins', why: 'Nhấn mạnh biên dao động nhỏ.' },
+      { struct: 3, en: '<strong>Minor fluctuations were seen in</strong> the figures for the US and the UK, which remained lower than those of Italy and Portugal.', viTrans: 'Dao động nhỏ được ghi nhận ở Mỹ & Anh, thấp hơn Ý & BĐN.', analysis: 'N = fluctuations | were seen IN = the figures', why: 'Bị động, academic.' },
+      { struct: 4, en: '<strong>There were</strong> minor <strong>fluctuations in</strong> the data for the US and the UK, which stayed below Italy and Portugal\'s figures.', viTrans: 'Có sự dao động nhỏ ở Mỹ & Anh, thấp hơn Ý & BĐN.', analysis: 'There were + fluctuations + IN', why: 'Phổ biến, dễ viết.' },
+      { struct: 5, en: '<strong>The entire period saw</strong> minor <strong>fluctuations in</strong> the figures for the US and the UK, which were consistently lower than those of Italy and Portugal.', viTrans: 'Toàn giai đoạn chứng kiến sự dao động nhỏ ở Mỹ & Anh.', analysis: 'S = The entire period | V = saw', why: 'Thời gian làm chủ ngữ.' },
+      { struct: 6, en: '<strong>The US and the UK witnessed</strong> minor <strong>fluctuations in</strong> their figures, which remained lower than those of Italy and Portugal.', viTrans: 'Mỹ và Anh chứng kiến sự dao động nhỏ trong số liệu của họ, vẫn thấp hơn Ý và Bồ Đào Nha.', analysis: 'S = The US and the UK | V = witnessed | O = their figures', why: 'Đối tượng làm chủ ngữ – nổi bật chủ thể.' },
+    ]
+  }
+];
+
+// ===================== STATE =====================
+let score = 0;
+let mcAnswered = new Array(6).fill(false);
+let fillChecked = false;
+
+// Sound files must be placed in the same folder as this HTML file.
+const correctSound = new Audio('correct.mp3');
+const wrongSound = new Audio('wrong.mp3');
+correctSound.preload = 'auto';
+wrongSound.preload = 'auto';
+let userInteracted = false;
+
+const defaultConfig = {
+  main_title: '🔥 WRITING TASK 1A – DATA',
+  primary_color: '#fb923c',
+  surface_color: '#0f172a',
+  text_color: '#e2e8f0',
+  accent_color: '#1e293b',
+  secondary_action_color: '#334155',
+  font_family: 'Be Vietnam Pro',
+  font_size: 14
+};
+
+// ===================== INIT =====================
+function allowAudioPlayback() {
+  userInteracted = true;
+  if (window.audioContext && window.audioContext.state === 'suspended') {
+    window.audioContext.resume().catch(() => {});
+  }
+}
+
+function playFallbackTone(type, ctx, now) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  if (type === 'correct') {
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.setValueAtTime(659.25, now + 0.1);
+    osc.frequency.setValueAtTime(783.99, now + 0.2);
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.setValueAtTime(0, now + 0.3);
+  } else {
+    osc.frequency.setValueAtTime(200, now);
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.setValueAtTime(0, now + 0.2);
+  }
+
+  osc.start(now);
+  osc.stop(now + 0.3);
+}
+
+if (window.elementSdk && typeof window.elementSdk.init === 'function') {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('mainTitle').textContent = c.main_title;
+      document.body.style.fontFamily = `${c.font_family}, Be Vietnam Pro, sans-serif`;
+      document.body.style.fontSize = c.font_size + 'px';
+      document.body.style.backgroundColor = c.surface_color;
+      document.body.style.color = c.text_color;
+      document.querySelectorAll('.text-orange-400').forEach(el => el.style.color = c.primary_color);
+    },
+    mapToCapabilities: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return {
+        recolorables: [
+          { get: () => c.surface_color, set: v => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => c.accent_color, set: v => { c.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => c.text_color, set: v => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => c.primary_color, set: v => { c.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+          { get: () => c.secondary_action_color, set: v => { c.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => c.font_family, set: v => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => c.font_size, set: v => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return new Map([['main_title', c.main_title]]);
+    }
+  });
+} else {
+  console.warn('elementSdk not available. Skipping interactive config integration.');
+}
+
+// ===================== RENDER =====================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('tab-' + tab).classList.add('visible', 'fade-in');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+}
+
+function updateScore(pts) {
+  score += pts;
+  document.getElementById('totalScore').textContent = score;
+}
+
+// Render structure cards
+function renderStructures() {
+  const c = document.getElementById('structureCards');
+  c.innerHTML = structures.map(s => `
+    <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700/50">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="struct-tag ${s.cls}">${s.label}</span>
+      </div>
+      <p class="font-mono text-sm text-orange-300 mb-2">${s.formula}</p>
+      <p class="text-sm text-slate-300 mb-2">📌 ${s.example}</p>
+      <p class="text-xs text-slate-500 italic">💡 ${s.note}</p>
+    </div>
+  `).join('');
+}
+
+// Render MC
+function renderMC() {
+  const c = document.getElementById('mcContainer');
+  mcAnswered = new Array(6).fill(false);
+  document.getElementById('mcResult').classList.add('hidden');
+  c.innerHTML = mcQuestions.map((q, qi) => `
+    <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800" id="mc-${qi}">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="struct-tag s${q.struct}">CẤU TRÚC ${q.struct}</span>
+        <span class="text-sm font-semibold text-slate-300">Câu ${qi + 1}/6</span>
+      </div>
+      <p class="text-sm text-slate-200 mb-4">${q.question}</p>
+      <div class="space-y-2">
+        ${q.options.map((o, oi) => `
+          <div class="quiz-opt bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-300" onclick="answerMC(${qi}, ${oi})" id="mc-${qi}-${oi}">
+            <span class="font-bold text-slate-500 mr-2">${'ABCD'[oi]}.</span> ${o}
+          </div>
+        `).join('')}
+      </div>
+      <div id="mc-exp-${qi}" class="mt-3 hidden text-sm bg-slate-800/50 rounded-xl p-3"></div>
+    </div>
+  `).join('');
+}
+
+function answerMC(qi, oi) {
+  if (mcAnswered[qi]) return;
+  mcAnswered[qi] = true;
+  const q = mcQuestions[qi];
+  // Lock all options
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`mc-${qi}-${i}`);
+    el.classList.add('locked');
+    if (i === q.answer) el.classList.add('correct');
+    if (i === oi && i !== q.answer) el.classList.add('wrong');
+  }
+  // Show explanation
+  const exp = document.getElementById(`mc-exp-${qi}`);
+  exp.classList.remove('hidden');
+  const isCorrect = oi === q.answer;
+  if (isCorrect) updateScore(10);
+  exp.innerHTML = `<p class="font-semibold ${isCorrect ? 'text-emerald-400' : 'text-red-400'} mb-2">${isCorrect ? '🎉 Chính xác!' : '❌ Sai rồi!'}</p>` +
+    q.explanations.map(e => `<p class="text-slate-400 text-xs mb-1">${e}</p>`).join('');
+
+  // Check if all answered
+  if (mcAnswered.every(Boolean)) {
+    const correct = mcAnswered.filter((_, i) => {
+      const el = document.getElementById(`mc-${i}-${mcQuestions[i].answer}`);
+      return el && el.classList.contains('correct') && !document.querySelector(`#mc-${i} .wrong`);
+    }).length;
+    // Count correctly by checking if wrong was selected
+    let count = 0;
+    for (let i = 0; i < 6; i++) {
+      const wrongEl = document.querySelector(`#mc-${i} .quiz-opt.wrong`);
+      if (!wrongEl) count++;
+    }
+    const r = document.getElementById('mcResult');
+    r.classList.remove('hidden');
+    document.getElementById('mcScore').textContent = `${count}/6 câu đúng`;
+    document.getElementById('mcMsg').textContent = count === 6 ? '🏆 Xuất sắc! Bạn nắm vững 6 cấu trúc!' : count >= 4 ? '👍 Khá tốt! Xem lại cấu trúc sai nhé.' : '💪 Cần ôn thêm – hãy đọc lại lý thuyết!';
+  }
+}
+
+function resetMC() {
+  score = Math.max(0, score - mcAnswered.filter(Boolean).length * 10 + mcAnswered.filter((_, i) => !document.querySelector(`#mc-${i} .quiz-opt.wrong`)).length * 10);
+  // Simple: just reset score contribution and re-render
+  score = 0;
+  document.getElementById('totalScore').textContent = score;
+  renderMC();
+  lucide.createIcons();
+}
+
+// Render Fill
+function renderFill() {
+  const c = document.getElementById('fillContainer');
+  fillChecked = false;
+  document.getElementById('fillResult').classList.add('hidden');
+  c.innerHTML = fillQuestions.map((q, qi) => {
+    let blankIdx = 0;
+    const parts = q.sentence.split('___');
+    let html = '';
+    for (let i = 0; i < parts.length; i++) {
+      html += `<span>${parts[i]}</span>`;
+      if (i < parts.length - 1) {
+        html += `<input type="text" class="blank-input" id="fill-${qi}-${blankIdx}" data-answer="${q.blanks[blankIdx]}" style="width:${Math.max(60, q.blanks[blankIdx].length * 10)}px">`;
+        blankIdx++;
+      }
+    }
+    return `
+      <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="struct-tag s${q.struct}">CẤU TRÚC ${q.struct}</span>
+          <span class="text-sm font-semibold text-slate-300">Câu ${qi + 1}/6</span>
+        </div>
+        <p class="text-xs text-slate-500 mb-3 italic">💡 ${q.hint}</p>
+        <p class="text-sm text-slate-200 leading-8">${html}</p>
+        <div id="fill-exp-${qi}" class="mt-2 hidden"></div>
+      </div>`;
+  }).join('');
+}
+
+function checkAllFill() {
+  if (fillChecked) return;
+  fillChecked = true;
+  let correct = 0;
+  let total = 0;
+  fillQuestions.forEach((q, qi) => {
+    q.blanks.forEach((ans, bi) => {
+      total++;
+      const inp = document.getElementById(`fill-${qi}-${bi}`);
+      const val = inp.value.trim().toLowerCase();
+      if (val === ans.toLowerCase()) {
+        inp.classList.add('correct-input');
+        correct++;
+      } else {
+        inp.classList.add('wrong-input');
+        // Show correct answer
+        const hint = document.createElement('span');
+        hint.className = 'text-xs text-emerald-400 ml-1';
+        hint.textContent = `(${ans})`;
+        inp.parentNode.insertBefore(hint, inp.nextSibling);
+      }
+      inp.disabled = true;
+    });
+  });
+  const pts = correct * 5;
+  updateScore(pts);
+  const r = document.getElementById('fillResult');
+  r.classList.remove('hidden');
+  document.getElementById('fillScore').textContent = `${correct}/${total} ô đúng`;
+  document.getElementById('fillMsg').textContent = correct === total ? '🏆 Hoàn hảo! Bạn nhớ rất tốt!' : correct >= total * 0.7 ? '👍 Tốt lắm! Xem lại vài chỗ sai.' : '💪 Ôn lại 6 cấu trúc ở phần Lý thuyết nhé!';
+}
+
+function resetFill() {
+  score = 0;
+  document.getElementById('totalScore').textContent = score;
+  fillChecked = false;
+  renderFill();
+  lucide.createIcons();
+}
+
+// Render Application - Rewrite Game
+function renderRewrite() {
+  const c = document.getElementById('rewriteContainer');
+  c.innerHTML = appData.map((item, idx) => `
+    <div class="rewrite-card bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+      <div class="bg-slate-800/50 px-5 py-4 border-b border-slate-700">
+        <p class="text-sm font-semibold text-slate-200 mb-1">📌 Câu ${idx + 1}/8</p>
+        <p class="text-base font-bold text-orange-300">${item.vi}</p>
+      </div>
+      <div class="p-5">
+        <div class="space-y-4">
+          ${[0,1,2,3,4,5].map(si => `
+            <div class="bg-slate-800/40 rounded-xl p-4 border border-slate-700/50">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="struct-tag s${si+1}">CẤU TRÚC ${si+1}</span>
+                <span class="text-xs text-slate-500">${structures[si].formula.substring(0, 40)}...</span>
+              </div>
+              <textarea class="w-full bg-slate-900 text-slate-200 border border-slate-600 rounded-lg p-3 text-sm resize-none rewrite-textarea focus:border-orange-400 focus:ring-1 focus:ring-orange-400/30" 
+                rows="2" placeholder="Viết câu của bạn ở đây..." id="rewrite-${idx}-${si}" data-item="${idx}" data-struct="${si}"></textarea>
+              <button onclick="checkRewrite(${idx}, ${si})" class="mt-2 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold px-3 py-2 rounded-lg text-sm transition">Kiểm tra</button>
+              <div id="rewrite-result-${idx}-${si}" class="mt-2 hidden"></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkRewrite(itemIdx, structIdx) {
+  const userAnswer = document.getElementById(`rewrite-${itemIdx}-${structIdx}`).value.trim().toLowerCase();
+  const modelAnswers = appData[itemIdx].ways[structIdx];
+  const resultDiv = document.getElementById(`rewrite-result-${itemIdx}-${structIdx}`);
+
+  if (!userAnswer) {
+    resultDiv.innerHTML = '<p class="text-xs text-red-400">⚠️ Hãy viết câu trước!</p>';
+    resultDiv.classList.remove('hidden');
+    return;
+  }
+
+  // Simple keyword matching for evaluation
+  const keywords = ['from', 'to', 'between', 'and', 'by', 'reaching', 'was', 'seen', 'there', 'witnessed', 'saw'];
+  const modelLower = modelAnswers.en.toLowerCase();
+  
+  // Check if user's answer contains key structural elements
+  let structureScore = 0;
+  const requiredKeywords = getKeywordsForStructure(structIdx);
+  let keywordsFound = 0;
+  
+  requiredKeywords.forEach(kw => {
+    if (userAnswer.includes(kw.toLowerCase())) keywordsFound++;
+  });
+  
+  const structureMatch = keywordsFound >= requiredKeywords.length - 1; // Allow 1 mistake
+  
+  if (structureMatch) {
+    playSound('correct');
+    createFireworks(document.getElementById(`rewrite-${itemIdx}-${structIdx}`));
+    if (typeof confetti === 'function') {
+      confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+    }
+    resultDiv.innerHTML = `
+      <div class="bg-emerald-950/40 border border-emerald-700/50 rounded-lg p-4 space-y-3">
+        <p class="text-sm font-bold text-emerald-400">🎉 Xuất sắc! Cấu trúc đúng!</p>
+        <div>
+          <p class="text-xs text-slate-400 mb-1">✅ 1. ĐÁP ÁN GỐC</p>
+          <p class="text-sm text-emerald-300 font-semibold">${idx + 1}(${structIdx + 1}) ${modelAnswers.en}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 mb-1">🌍 2. DỊCH NGHĨA SONG NGỮ</p>
+          <p class="text-sm text-slate-300"><strong>English:</strong> ${modelAnswers.en}</p>
+          <p class="text-sm text-slate-300"><strong>Vietnamese:</strong> ${modelAnswers.viTrans}</p>
+        </div>
+        <div class="bg-slate-800/50 rounded-lg p-3 space-y-2">
+          <p class="text-xs font-bold text-sky-400">🔍 3. PHÂN TÍCH CẤU TRÚC</p>
+          <div class="text-xs text-slate-300 space-y-1">
+            <p><strong>Cấu trúc:</strong> ${modelAnswers.analysis}</p>
+            <p><strong>Giải thích:</strong> ${modelAnswers.why}</p>
+          </div>
+        </div>
+        <div class="bg-amber-950/30 rounded-lg p-3">
+          <p class="text-xs font-bold text-amber-400 mb-1">🧠 4. GIẢI THÍCH SIÊU CHI TIẾT</p>
+          <p class="text-xs text-slate-300">${modelAnswers.detailedExplanation}</p>
+        </div>
+        <div class="bg-purple-950/30 rounded-lg p-3">
+          <p class="text-xs font-bold text-purple-400 mb-1">✂️ 5. NGUYÊN TẮC LƯỢC BỎ</p>
+          <p class="text-xs text-slate-300">${modelAnswers.omissionPrinciples}</p>
+        </div>
+        <div class="bg-indigo-950/30 rounded-lg p-3">
+          <p class="text-xs font-bold text-indigo-400 mb-2">🔁 6. PARAPHRASE</p>
+          <div class="space-y-1">
+            <p class="text-xs text-slate-300"><strong>🔹 Band 7.5+ (Dài):</strong> ${modelAnswers.paraphrase[0]}</p>
+            <p class="text-xs text-slate-300"><strong>🔹 Trung bình:</strong> ${modelAnswers.paraphrase[1]}</p>
+            <p class="text-xs text-slate-300"><strong>🔹 Ngắn (Bám công thức):</strong> ${modelAnswers.paraphrase[2]}</p>
+          </div>
+        </div>
+        <div class="bg-red-950/30 rounded-lg p-3">
+          <p class="text-xs font-bold text-red-400 mb-1">⚠️ 7. LỖI SAI THƯỜNG GẶP</p>
+          <p class="text-xs text-slate-300">${modelAnswers.commonMistakes}</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="showDetailedExplanation(${idx}, ${structIdx})" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs">Show detailed explanation</button>
+          <button onclick="showSimplerVersion(${idx}, ${structIdx})" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Show simpler version</button>
+        </div>
+      </div>
+    `;
+    updateScore(15);
+    document.getElementById(`rewrite-${itemIdx}-${structIdx}`).disabled = true;
+  } else {
+    playSound('wrong');
+    resultDiv.innerHTML = `
+      <div class="bg-red-950/40 border border-red-700/50 rounded-lg p-4 space-y-2">
+        <p class="text-sm font-bold text-red-400">❌ Cần kiểm tra lại cấu trúc!</p>
+        <p class="text-xs text-slate-400">Thiếu từ khóa: <span class="text-orange-300 font-semibold">${requiredKeywords.filter(kw => !userAnswer.includes(kw.toLowerCase())).join(', ')}</span></p>
+        <p class="text-xs text-slate-300 mt-2">💡 Gợi ý: ${getStructureHint(structIdx)}</p>
+        <button onclick="revealAnswer(${itemIdx}, ${structIdx})" class="mt-2 text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded transition">Xem đáp án</button>
+      </div>
+    `;
+  }
+  
+  resultDiv.classList.remove('hidden');
+}
+
+function revealAnswer(itemIdx, structIdx) {
+  const modelAnswers = appData[itemIdx].ways[structIdx];
+  const resultDiv = document.getElementById(`rewrite-result-${itemIdx}-${structIdx}`);
+  
+  resultDiv.innerHTML = `
+    <div class="bg-slate-800/60 border border-slate-600 rounded-lg p-4 space-y-3">
+      <p class="text-xs font-bold text-orange-400">📖 ĐÁP ÁN CHI TIẾT:</p>
+      <div>
+        <p class="text-xs text-slate-400 mb-1">🇬🇧 English:</p>
+        <p class="text-sm text-slate-200 font-semibold">${modelAnswers.en}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 mb-1">🇻🇳 Vietnamese:</p>
+        <p class="text-sm text-slate-300">${modelAnswers.viTrans}</p>
+      </div>
+      <div class="bg-sky-950/30 rounded-lg p-3 space-y-2">
+        <p class="text-xs font-bold text-sky-400">📐 Phân tích chi tiết:</p>
+        <div class="text-xs text-slate-300 space-y-1">
+          <p><strong>S (Chủ ngữ):</strong> ${modelAnswers.analysis.split(' | ')[0]}</p>
+          <p><strong>V (Động từ):</strong> ${modelAnswers.analysis.split(' | ')[1] || 'N/A'}</p>
+          <p><strong>ADV/Cấu trúc:</strong> ${modelAnswers.analysis.split(' | ')[2] || 'N/A'}</p>
+        </div>
+      </div>
+      <div class="bg-amber-950/30 rounded-lg p-3">
+        <p class="text-xs font-bold text-amber-400 mb-1">💡 Vì sao viết như vậy:</p>
+        <p class="text-xs text-slate-300">${modelAnswers.why}</p>
+      </div>
+      <div class="bg-purple-950/30 rounded-lg p-3">
+        <p class="text-xs font-bold text-purple-400 mb-2">🔵 Cấu trúc:</p>
+        <p class="font-mono text-xs text-purple-300">${structures[structIdx].formula}</p>
+      </div>
+    </div>
+  `;
+}
+
+function showDetailedExplanation(itemIdx, structIdx) {
+  const modelAnswers = appData[itemIdx].ways[structIdx];
+  alert(`🧠 Giải thích siêu chi tiết:\n\n${modelAnswers.detailedExplanation}\n\n✂️ Nguyên tắc lược bỏ:\n${modelAnswers.omissionPrinciples}\n\n⚠️ Lỗi sai thường gặp:\n${modelAnswers.commonMistakes}`);
+}
+
+function showSimplerVersion(itemIdx, structIdx) {
+  const modelAnswers = appData[itemIdx].ways[structIdx];
+  alert(`🔁 Paraphrase đơn giản:\n\n🔹 Trung bình: ${modelAnswers.paraphrase[1]}\n\n🔹 Ngắn: ${modelAnswers.paraphrase[2]}`);
+}
+
+function getKeywordsForStructure(idx) {
+  const keywordMap = [
+    ['from', 'to', 'between', 'and'],
+    ['by', 'reaching', 'in'],
+    ['was', 'seen', 'in'],
+    ['there', 'was', 'in'],
+    ['witnessed', 'saw', 'in'],
+    ['witnessed', 'saw', 'in']
+  ];
+  return keywordMap[idx] || [];
+}
+
+function getStructureHint(idx) {
+  const hints = [
+    'Dùng: S + adv + V from [số] to [số] between [năm] and [năm]',
+    'Dùng: S + adv + V by [chênh lệch], reaching [số] in [năm]',
+    'Dùng: A/An [tính từ] + noun of [chênh lệch] was seen in [S]',
+    'Dùng: There was a/an [tính từ] + noun of [chênh lệch] in [S]',
+    'Dùng: Time + witnessed/saw + a/an [tính từ] + noun',
+    'Dùng: Subject + witnessed/saw + a/an [tính từ] + noun'
+  ];
+  return hints[idx] || '';
+}
+
+function getStructureHighlight(idx) {
+  const highlights = [
+    'from ... to ... between ... and ...',
+    'by [chênh lệch], reaching [số] in [năm]',
+    'was seen in',
+    'There was ... in',
+    'witnessed/saw ... in',
+    'witnessed/saw ... in'
+  ];
+  return highlights[idx] || '';
+}
+
+function playSound(type) {
+  if (!userInteracted) allowAudioPlayback();
+  if (!window.audioContext) {
+    window.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  const ctx = window.audioContext;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+  const now = ctx.currentTime;
+
+  const soundFile = type === 'correct' ? correctSound : wrongSound;
+  if (soundFile && soundFile.src) {
+    soundFile.currentTime = 0;
+    soundFile.play().catch(() => {
+      playFallbackTone(type, ctx, now);
+    });
+    return;
+  }
+
+  playFallbackTone(type, ctx, now);
+}
+
+function createFireworks(element) {
+  const rect = element.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  
+  const burst = document.createElement('div');
+  burst.className = 'fireworks-burst';
+  burst.style.left = x + 'px';
+  burst.style.top = y + 'px';
+  document.body.appendChild(burst);
+  
+  const colors = ['#fb923c', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa'];
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'fireworks-particle';
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    const angle = (Math.PI * 2 * i) / 20;
+    const velocity = 4 + Math.random() * 4;
+    particle.style.setProperty('--tx', Math.cos(angle) * velocity * 30 + 'px');
+    particle.style.setProperty('--ty', Math.sin(angle) * velocity * 30 + 'px');
+    burst.appendChild(particle);
+  }
+  
+  setTimeout(() => burst.remove(), 800);
+}
+
+function resetRewrite() {
+  document.querySelectorAll('[id^="rewrite-"]').forEach(el => {
+    if (el.tagName === 'TEXTAREA') {
+      el.value = '';
+      el.disabled = false;
+    }
+  });
+  document.querySelectorAll('[id^="rewrite-result-"]').forEach(el => el.classList.add('hidden'));
+  score = 0;
+  document.getElementById('totalScore').textContent = score;
+}
+
+// Render Application
+function renderApply() {
+  renderRewrite();
+
+  // Summary
+  const sum = document.getElementById('summaryStructures');
+  sum.innerHTML = structures.map(s => `
+    <div class="flex items-start gap-2">
+      <span class="struct-tag ${s.cls} shrink-0 mt-0.5">${s.id}</span>
+      <span class="font-mono text-xs text-slate-300">${s.formula}</span>
+    </div>
+  `).join('');
+}
+
+// Init all after DOM is ready
+function initApp() {
+  renderStructures();
+  renderMC();
+  renderFill();
+  renderApply();
+  lucide.createIcons();
+
+  document.addEventListener('click', allowAudioPlayback, { once: true, capture: true });
+
+  const fillCheckBtn = document.getElementById('fillCheckBtn');
+  if (fillCheckBtn) {
+    fillCheckBtn.addEventListener('click', checkAllFill);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
